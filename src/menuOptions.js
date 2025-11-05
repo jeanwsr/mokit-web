@@ -2,7 +2,7 @@ export const menuOptions = [
   {
     label: 'Home',
     key: 'home',
-    href: '/'
+    href: '/#/'
   },
   {
     label: 'GitLab Repo',
@@ -17,6 +17,6 @@ export const menuOptions = [
   {
     label: 'Utility Advisor',
     key: 'advisor',
-    href: '/advisor'
+    href: '/#/advisor'
   }
 ]

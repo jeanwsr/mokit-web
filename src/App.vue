@@ -47,7 +47,10 @@ const handleMenuSelect = (key, item) => {
   activeKey.value = key
   if (item.path) {
     // Use Vue Router for internal navigation
-    router.push(item.path)
+    // router.push(item.path)
+    if (item.path.startsWith('/#')) {
+      window.location.href = item.path
+    }
   } else if (item.href) {
     // Only external links open in new tab
     window.open(item.href, '_blank')
