@@ -13,7 +13,7 @@
 #   rules:
 #     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
-image: node:18  # Use a Node.js version matching your project
+image: node:lts  # Use a Node.js version matching your project
 
 pages: # The job name 'pages' is mandatory for GitLab Pages deployment
   stage: deploy
