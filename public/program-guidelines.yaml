@@ -1,0 +1,29 @@
+programs:
+  - gau
+  - orca
+  - pyscf
+  - openmolcas
+  - molpro
+  - dalton
+programNames:
+  gau: Gaussian
+  orca: ORCA
+  pyscf: PySCF
+  openmolcas: OpenMolcas
+  molpro: Molpro
+  dalton: Dalton
+guidelinesMap:
+  gau-orca:
+    cmdline: fch2mkl h2o.fch 
+    cmdlineAdditional:
+      - Example 1 (R(O)HF/UHF/CAS): fch2mkl h2o.fch
+      - Example 2 (SF-TDDFT      ): fch2mkl O2_T.fch -sf
+      - Example 3 (R(O)KS/UKS    ): fch2mkl h2o.fch -dft 'B3LYP D3BJ'
+      -                              fch2mkl h2o.fch -dft 'HSE06 D3zero'
+      -                              fch2mkl h2o.fch -dft 'wB97M-V'
+      - Example 4 (DLPNO-DH      ): fch2mkl h2o.fch -dft 'DLPNO-B2PLYP D3BJ'
+      -                              fch2mkl h2o.fch -dft 'DLPNO-wB97X-2 D3'
+    detail: 'See <a href="https://doc.mokit.xyz/gau-orca" target="_blank">here</a> for detailed instructions.'
+  gau-pyscf:
+    cmdline: bas_fch2py
+    detail: 'See <a href="https://doc.mokit.xyz" target="_blank">here</a> for detailed instructions.'
