@@ -21,24 +21,14 @@
               <n-grid :cols="2" :x-gap="24">
                 <n-gi>
                   <n-form-item label="From:" path="programA">
-                    <n-select
-                      v-model:value="selectedProgramA"
-                      :options="programOptions"
-                      placeholder="Select First Program"
-                      :loading="loading"
-                      @update:value="updateGuidelines"
-                    />
+                    <n-select v-model:value="selectedProgramA" :options="programOptions"
+                      placeholder="Select First Program" :loading="loading" @update:value="updateGuidelines" />
                   </n-form-item>
                 </n-gi>
                 <n-gi>
                   <n-form-item label="To:" path="programB">
-                    <n-select
-                      v-model:value="selectedProgramB"
-                      :options="programOptions"
-                      placeholder="Select Second Program"
-                      :loading="loading"
-                      @update:value="updateGuidelines"
-                    />
+                    <n-select v-model:value="selectedProgramB" :options="programOptions"
+                      placeholder="Select Second Program" :loading="loading" @update:value="updateGuidelines" />
                   </n-form-item>
                 </n-gi>
               </n-grid>
@@ -60,7 +50,8 @@
                 <template #icon>
                   <n-icon>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48">
-                      <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                      <path fill="currentColor"
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
                     </svg>
                   </n-icon>
                 </template>
@@ -68,7 +59,8 @@
             </n-card>
 
             <!-- Guidelines Display -->
-            <n-card v-if="showGuidelines" :title="`Conversion: ${programNames[selectedProgramA]} → ${programNames[selectedProgramB]}`">
+            <n-card v-if="showGuidelines"
+              :title="`Conversion: ${programNames[selectedProgramA]} → ${programNames[selectedProgramB]}`">
               <n-space vertical size="large">
                 <!-- Command Line Example -->
                 <n-thing title="Command Line Example">
@@ -84,14 +76,10 @@
                   </template>
                 </n-thing> -->
                 <n-thing v-if="currentGuidelines.cmdlineAdditional" title="Additional Command Line Examples">
-  <template #description>
-    <n-code 
-      :code="formatCommandLine(currentGuidelines.cmdlineAdditional)" 
-      language="bash" 
-      block 
-    />
-  </template>
-</n-thing>
+                  <template #description>
+                    <n-code :code="formatCommandLine(currentGuidelines.cmdlineAdditional)" language="bash" block />
+                  </template>
+                </n-thing>
 
                 <!-- Detailed Guide -->
                 <n-thing title="Detailed Guide">
@@ -156,21 +144,6 @@ const currentGuidelines = computed(() => {
   return guidelinesMap.value[key] || {}
 })
 
-// Methods
-// const handleMenuSelect = (key, item) => {
-//   activeKey.value = key
-//   if (item.href) {
-//     window.open(item.href, (key === 'home' || key === 'advisor') ? '_self' : '_blank')
-//   }
-// }
-// const handleMenuSelect = (key, item) => {
-//   activeKey.value = key
-//   if (item.path) {
-//     router.push(item.path)
-//   } else if (item.href) {
-//     window.open(item.href, '_blank')
-//   }
-// }
 
 const formatCommandLine = (cmd) => {
   if (Array.isArray(cmd)) {
@@ -197,7 +170,7 @@ const loadLibraryData = async () => {
     const response = await fetch('/data/program-guidelines.yaml')
     
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`)
+      throw new Error(`error! status: ${response.status}`)
     }
     
     const yamlText = await response.text()
