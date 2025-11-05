@@ -1,14 +1,33 @@
 # This file is a template, and might need editing before it works on your project.
 # Full project: https://gitlab.com/pages/plain-html
 
-image: busybox
+# image: busybox
 
-pages:
+# pages:
+#   stage: deploy
+#   script:
+#     - echo "The site will be deployed to $CI_PAGES_URL"
+#   artifacts:
+#     paths:
+#       - /
+#   rules:
+#     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+image: node:18  # Use a Node.js version matching your project
+
+pages: # The job name 'pages' is mandatory for GitLab Pages deployment
   stage: deploy
+  cache:
+    paths:
+      - node_modules/  # Caching node_modules speeds up subsequent runs
   script:
-    - echo "The site will be deployed to $CI_PAGES_URL"
+    - npm install
+    - npm run build
+    - rm -rf public    # Remove any existing public directory
+    - mkdir public     # Recreate it
+    - cp -rf dist/* public  # Copy build output from 'dist' to 'public'
   artifacts:
     paths:
-      - /
-  rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      - public # GitLab Pages requires the artifact to be in a folder named 'public'
+  only:
+    - master  # Trigger deployment only when the main branch is updated
