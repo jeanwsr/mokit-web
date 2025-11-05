@@ -11,8 +11,7 @@
 
       <n-card title="About MOKIT">
         <n-p>
-          MOKIT (Molecular Orbital Kit) is a quantum chemistry software package.
-          This website provides access to documentation and utilities.
+          MOKIT (Molecular Orbital Kit) is a quantum chemistry toolkit.
         </n-p>
       </n-card>
     </n-space>
