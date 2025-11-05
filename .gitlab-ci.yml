@@ -26,6 +26,7 @@ pages: # The job name 'pages' is mandatory for GitLab Pages deployment
     - rm -rf public    # Remove any existing public directory
     - mkdir public     # Recreate it
     - cp -rf dist/* public  # Copy build output from 'dist' to 'public'
+    - echo "/* /index.html 200" > public/_redirects
   artifacts:
     paths:
       - public # GitLab Pages requires the artifact to be in a folder named 'public'

@@ -1,29 +1,334 @@
 programs:
-  - gau
-  - orca
-  - pyscf
-  - openmolcas
-  - molpro
+  - aimpac
+  - amesp
+  - bdf
+  - cfour
+  - cp2k
   - dalton
+  - gms
+  - gau
+  - molpro
+  - mrcc
+  - nbo
+  - nwchem
+  - molcas
+  - openqp
+  - orca
+  - psi4
+  - pyscf
+  - qchem
+  - qm4d
+  - tmole
 programNames:
-  gau: Gaussian
-  orca: ORCA
-  pyscf: PySCF
-  openmolcas: OpenMolcas
-  molpro: Molpro
+  aimpac: AIMPAC
+  amesp: Amesp
+  bdf: BDF
+  cfour: CFOUR
+  cp2k: CP2K
   dalton: Dalton
+  gms: GAMESS
+  gau: Gaussian
+  molpro: Molpro
+  mrcc: MRCC
+  nbo: NBO
+  nwchem: NWChem
+  molcas: OpenMolcas
+  openqp: OpenQP
+  orca: ORCA
+  psi4: PSI4
+  pyscf: PySCF
+  qchem: Q-Chem
+  qm4d: QM4D
+  tmole: Turbomole
 guidelinesMap:
-  gau-orca:
-    cmdline: fch2mkl h2o.fch 
+  amesp-gau:
+    cmdline: amo2fch h2o.amo
     cmdlineAdditional:
-      - "Example 1 (R(O)HF/UHF/CAS): fch2mkl h2o.fch"
-      - "Example 2 (SF-TDDFT      ): fch2mkl O2_T.fch -sf"
-      - "Example 3 (R(O)KS/UKS    ): fch2mkl h2o.fch -dft 'B3LYP D3BJ'"
+      - " Example 1 (for R(O)HF/UHF/CAS): amo2fch a.amo"
+      - " Example 2 (for R(O)HF/UHF/CAS): amo2fch a.amo b.fch"
+      - " Example 3 (for CAS NOs)       : amo2fch a.amo a.fch -no"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#453-amo2fch" target="_blank">here</a> for detailed instructions.'
+  gau-pyscf:
+    cmdline: bas_fch2py h2o.fch
+    cmdlineAdditional:
+      - " Example 1  (R(O)HF, UHF): bas_fch2py a.fch"
+      - " Example 2          (DFT): bas_fch2py a.fch -dft"
+      - " Example 3         (REST): bas_fch2py a.fch -dft -rest"
+      - " Example 4       (PBC-HF): bas_fch2py a.fch -pbc"
+      - " Example 5      (PBC-DFT): bas_fch2py a.fch -pbc -dft"
+      - " Example 6  (object only): bas_fch2py a.fch -obj"
+      - " Example 7 (PBC obj only): bas_fch2py a.fch -pbc -obj"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#454-bas_fch2py" target="_blank">here</a> for detailed instructions.'
+  bdf-gau:
+    cmdline: bdf2fch h2o.scforb h2o.fch
+    cmdlineAdditional:
+      - " Example 1 (for R(O)HF/UHF): bdf2fch a.scforb a.fch"
+      - " Example 2 (for R(O)HF/UHF): bdf2fch a.scforb a.fch a_new.fch"
+      - " Example 3 (for CAS)       : bdf2fch a.casorb a.fch"
+      - " Example 4 (for CAS)       : bdf2fch a.casorb a.fch a_new.fch"
+      - " Example 5 (for CAS NO)    : bdf2fch a.casorb a.fch -no"
+      - " Example 6 (for CAS NO)    : bdf2fch a.casorb a.fch a_new.fch -no"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4512-bdf2fch" target="_blank">here</a> for detailed instructions.'
+  dalton-gau:
+    cmdline: dal2fch h2o.dal h2o.fch
+    cmdlineAdditional:
+      - " Example 1 (R(O)HF, CAS): dal2fch DALTON.MOPUN a.fch"
+      - " Example 2 (CAS NO)     : dal2fch DALTON.MOPUN a.fch -no"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4515-dal2fch" target="_blank">here</a> for detailed instructions.'
+  gms-gau:
+    cmdline: dat2fch h2o.dat
+    cmdlineAdditional:
+      - " Example 1 (R(O)HF/UHF/CAS): dat2fch a.dat"
+      - " Example 2 (R(O)HF/UHF/CAS): dat2fch a.dat a.fch"
+      - " Example 3 (GVB)           : dat2fch a.dat a.fch -gvb 4"
+      - " Example 4 (ROGVB)         : dat2fch a.dat a.fch -gvb 4 -open 2"
+      - " Example 5 (CAS NOs)       : dat2fch a.dat a.fch -no 10"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4516-dat2fch" target="_blank">here</a> for detailed instructions.'
+  gau-nbo:
+    cmdline: fch247 h2o.fch
+    cmdlineAdditional:
+      - " Example: fch247 a.fch"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#450-fch247" target="_blank">here</a> for detailed instructions.'
+  gau-amesp:
+    cmdline: fch2amo h2o.fch
+    cmdlineAdditional:
+      - " Example: fch2amo water.fch"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4518-fch2amo" target="_blank">here</a> for detailed instructions.'
+  gau-bdf:
+    cmdline: fch2bdf h2o.fch
+    cmdlineAdditional:
+      - " Example 1 (R(O)HF, UHF): fch2bdf a.fch     (-> a_bdf.inp a.scforb)"
+      - " Example 2 (CAS NO)     : fch2bdf a.fch -no (-> a_bdf.inp a.inporb)"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4519-fch2bdf" target="_blank">here</a> for detailed instructions.'
+  gau-cfour:
+    cmdline: fch2cfour h2o.fch
+    cmdlineAdditional:
+      - " Example: fch2cfour water.fch"
+      - " Note: fch2cfour can only be used for CFOUR >= v2.1"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4520-fch2cfour" target="_blank">here</a> for detailed instructions.'
+  gau-molpro:
+    cmdline: fch2com h2o.fch
+    cmdlineAdditional:
+      - " Example 1 (R(O)HF/GVB/CAS)  : fch2com h2o.fch"
+      - " Example 2 (only Molpro 2015): fch2com h2o.fch -m15"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4521-fch2com" target="_blank">here</a> for detailed instructions.'
+  gau-dalton:
+    cmdline: fch2dal h2o.fch
+    cmdlineAdditional:
+      - " Example (R(O)HF, CAS): fch2dal a.fch"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4522-fch2dal" target="_blank">here</a> for detailed instructions.'
+  gau-gms:
+    cmdline: fch2inp h2o.fch
+    cmdlineAdditional:
+      - " Example 1 (R(O)HF/UHF/CAS): fch2inp h2o.fch"
+      - " Example 2 (SF-CIS)        : fch2inp high_spin.fch -sfcis"
+      - " Example 3 (SF-TDDFT)      : fch2inp high_spin.fch -sf"
+      - " Example 4 (MRSF-CIS)      : fch2inp triplet.fch -mrsfcis"
+      - " Example 5 (MRSF-TDDFT)    : fch2inp triplet.fch -mrsf"
+      - " Example 6 (GVB)           : fch2inp h2o.fch -gvb [Npair]"
+      - " Example 7 (ROGVB)         : fch2inp h2o.fch -gvb [Npair] -open [Nopen]"
+      - " Example 8 (no $VEC)       : fch2inp h2o.fch -novec"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4523-fch2inp" target="_blank">here</a> for detailed instructions.'
+  gau-molcas:
+    cmdline: fch2inporb h2o.fch
+    cmdlineAdditional:
+      - " Example 1 (R(O)HF, UHF, CAS): fch2inporb a.fch"
+      - " Example 2 (for CAS NO)      : fch2inporb a.fch -no"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4524-fch2inporb" target="_blank">here</a> for detailed instructions.'
+  gau-orca:
+    cmdline: fch2mkl h2o.fch
+    cmdlineAdditional:
+      - " Example 1 (R(O)HF/UHF/CAS): fch2mkl h2o.fch"
+      - " Example 2 (SF-TDDFT      ): fch2mkl O2_T.fch -sf"
+      - " Example 3 (R(O)KS/UKS    ): fch2mkl h2o.fch -dft 'B3LYP D3BJ'"
       - "                             fch2mkl h2o.fch -dft 'HSE06 D3zero'"
       - "                             fch2mkl h2o.fch -dft 'wB97M-V'"
-      - "Example 4 (DLPNO-DH      ): fch2mkl h2o.fch -dft 'DLPNO-B2PLYP D3BJ'"
+      - " Example 4 (DLPNO-DH      ): fch2mkl h2o.fch -dft 'DLPNO-B2PLYP D3BJ'"
       - "                             fch2mkl h2o.fch -dft 'DLPNO-wB97X-2 D3'"
-    detail: 'See <a href="https://doc.mokit.xyz/gau-orca" target="_blank">here</a> for detailed instructions.'
-  gau-pyscf:
-    cmdline: bas_fch2py
-    detail: 'See <a href="https://doc.mokit.xyz" target="_blank">here</a> for detailed instructions.'
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4525-fch2mkl" target="_blank">here</a> for detailed instructions.'
+  gau-mrcc:
+    cmdline: fch2mrcc h2o.fch
+    cmdlineAdditional:
+      - " Example: fch2mrcc water.fch"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4526-fch2mrcc" target="_blank">here</a> for detailed instructions.'
+  gau-nwchem:
+    cmdline: fch2nwc h2o.fch
+    cmdlineAdditional:
+      - " Example: fch2nwc h2o.fch"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#450-fch2nwc" target="_blank">here</a> for detailed instructions.'
+  gau-openqp:
+    cmdline: fch2openqp h2o.fch
+    cmdlineAdditional:
+      - " Example 1 (R(O)HF, UHF): fch2openqp h2o.fch"
+      - " Example 2 (SF-CIS)     : fch2openqp O2_rohf.fch -sfcis"
+      - " Example 3 (SF-TDDFT)   : fch2openqp O2_roks.fch -sf"
+      - " Example 4 (MRSF-CIS)   : fch2openqp O2_rohf.fch -mrsfcis"
+      - " Example 5 (MRSF-TDDFT) : fch2openqp O2_roks.fch -mrsf"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#450-fch2openqp" target="_blank">here</a> for detailed instructions.'
+  gau-psi4:
+    cmdline: fch2psi h2o.fch
+    cmdlineAdditional:
+      - " Example (R(O)HF/UHF/CAS): fch2psi a.fch"
+      - " Example            (DFT): fch2psi a.fch -dft 'wB97M-D3BJ'"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4527-fch2psi" target="_blank">here</a> for detailed instructions.'
+  gau-qchem:
+    cmdline: fch2qchem h2o.fch
+    cmdlineAdditional:
+      - " Example 1 (HF/DFT)   : fch2qchem h2o.fch"
+      - " Example 2 (GVB)      : fch2qchem h2o.fch -gvb 2 (nopen is auto-detected)"
+      - " Example 3 (SF-CIS)   : fch2qchem high_spin.fch -sfcis"
+      - " Example 4 (SA-SF-CIS): fch2qchem high_spin.fch -sasfcis"
+      - " Example 5 (SF-TDDFT) : fch2qchem high_spin.fch -sf"
+      - " Example 6 (SA-SF-DFT): fch2qchem high_spin.fch -sasf"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4528-fch2qchem" target="_blank">here</a> for detailed instructions.'
+  gau-qm4d:
+    cmdline: fch2qm4d h2o.fch
+    cmdlineAdditional:
+      - " Example 1 (for HF/DFT): fch2qm4d a.fch"
+      - " Example 2 (for HF/DFT): fch2qm4d a.fch -xml"
+      - " Example 3 (for HF/DFT): fch2qm4d a.fch -bin"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4529-fch2qm4d" target="_blank">here</a> for detailed instructions.'
+  gau-tmole:
+    cmdline: fch2tm h2o.fch
+    cmdlineAdditional:
+      - " Example: fch2tm h2o.fch"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4530-fch2tm" target="_blank">here</a> for detailed instructions.'
+  gau-aimpac:
+    cmdline: fch2wfn h2o.fch
+    cmdlineAdditional:
+      - " Example 1 (HF/DFT): fch2wfn a.fch"
+      - " Example 2 (NOs)   : fch2wfn a.fch -no"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4531-fch2wfn" target="_blank">here</a> for detailed instructions.'
+  orca-amesp:
+    cmdline: mkl2amo h2o.mkl
+    cmdlineAdditional:
+      - " Example 1: mkl2amo a.mkl"
+      - " Example 2: mkl2amo a.mkl b.aip"
+      - " Example 3: mkl2amo a.mkl -sfx2c"
+      - " Example 4: mkl2amo a.mkl b.aip -sfx2c"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#450-mkl2amo" target="_blank">here</a> for detailed instructions.'
+  orca-bdf:
+    cmdline: mkl2bdf h2o.mkl
+    cmdlineAdditional:
+      - " Example 1: mkl2bdf a.mkl"
+      - " Example 2: mkl2bdf a.mkl b.inp"
+      - " Example 3: mkl2bdf a.mkl -dkh2"
+      - " Example 4: mkl2bdf a.mkl -sfx2c"
+      - " Example 5: mkl2bdf a.mkl b.inp -sfx2c"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#450-mkl2bdf" target="_blank">here</a> for detailed instructions.'
+  orca-cfour:
+    cmdline: mkl2cfour h2o.mkl
+    cmdlineAdditional:
+      - " Example 1: mkl2cfour a.mkl"
+      - " Example 2: mkl2cfour a.mkl -sfx2c"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#450-mkl2cfour" target="_blank">here</a> for detailed instructions.'
+  orca-molpro:
+    cmdline: mkl2com h2o.mkl
+    cmdlineAdditional:
+      - " Example 1: mkl2com a.mkl"
+      - " Example 2: mkl2com a.mkl b.com"
+      - " Example 3: mkl2com a.mkl -dkh2"
+      - " Example 4: mkl2com a.mkl -sfx2c"
+      - " Example 5: mkl2com a.mkl b.com -sfx2c"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4536-mkl2com" target="_blank">here</a> for detailed instructions.'
+  orca-dalton:
+    cmdline: mkl2dal h2o.mkl
+    cmdlineAdditional:
+      - " Example 1: mkl2dal a.mkl"
+      - " Example 2: mkl2dal a.mkl b.dal"
+      - " Example 3: mkl2dal a.mkl -dkh2"
+      - " Example 4: mkl2dal a.mkl b.dal -dkh2"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#450-mkl2dal" target="_blank">here</a> for detailed instructions.'
+  orca-gau:
+    cmdline: mkl2fch h2o.mkl
+    cmdlineAdditional:
+      - " Example 1     (R(O)HF, UHF, CAS): mkl2fch a.mkl"
+      - " Example 2     (R(O)HF, UHF, CAS): mkl2fch a.mkl b.fch"
+      - " Example 3          (UNO, CAS NO): mkl2fch a.mkl -no"
+      - " Example 4 (UHF, UMP2, UCCSD NSO): mkl2fch a.mkl -nso"
+      - " Example 5     (add DKH2 keyword): mkl2fch a.mkl -dkh2"
+      - " Example 6    (add sfX2C keyword): mkl2fch a.mkl -sfx2c"
+      - " Example 7          (combination): mkl2fch a.mkl -no -sfx2c"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4537-mkl2fch" target="_blank">here</a> for detailed instructions.'
+  # orca-gau:
+  #   cmdline: mkl2gjf h2o.mkl
+  #   cmdlineAdditional:
+  #     - " Example 1: mkl2gjf a.mkl"
+  #     - " Example 2: mkl2gjf a.mkl b.gjf"
+  #     - " Example 3: mkl2gjf a.mkl -dkh2"
+  #     - " Example 4: mkl2gjf a.mkl -dkh2 -gfnuc"
+  #     - " Example 5: mkl2gjf a.mkl -dkh4"
+  #     - " Example 6: mkl2gjf a.mkl -dkhso"
+  #     - " Example 7: mkl2gjf a.mkl -sfx2c"
+  #     - " Example 8: mkl2gjf a.mkl b.gjf -dkh2"
+  #   detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4538-mkl2gjf" target="_blank">here</a> for detailed instructions.'
+  orca-gms:
+    cmdline: mkl2inp h2o.mkl
+    cmdlineAdditional:
+      - " Example 1: mkl2inp a.mkl"
+      - " Example 2: mkl2inp a.mkl b.inp"
+      - " Example 3: mkl2inp a.mkl -dkh2"
+      - " Example 4: mkl2inp a.mkl b.inp -dkh2"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#450-mkl2inp" target="_blank">here</a> for detailed instructions.'
+  orca-molcas:
+    cmdline: mkl2inporb h2o.mkl
+    cmdlineAdditional:
+      - " Example 1: mkl2inporb a.mkl"
+      - " Example 2: mkl2inporb a.mkl b.input"
+      - " Example 3: mkl2inporb a.mkl -dkh2"
+      - " Example 4: mkl2inporb a.mkl -sfx2c"
+      - " Example 5: mkl2inporb a.mkl b.input -sfx2c"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#450-mkl2inporb" target="_blank">here</a> for detailed instructions.'
+  orca-mrcc:
+    cmdline: mkl2mrcc h2o.mkl
+    cmdlineAdditional:
+      - " Example: mkl2mrcc h2o.mkl"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#450-mkl2mrcc" target="_blank">here</a> for detailed instructions.'
+  orca-openqp:
+    cmdline: mkl2openqp h2o.mkl
+    cmdlineAdditional:
+      - " Example 1 (R(O)HF, UHF): mkl2inporb h2o.mkl"
+      - " Example 2 (SF-CIS)     : mkl2inporb h2o.mkl -sfcis"
+      - " Example 3 (SF-TDDFT)   : mkl2inporb h2o.mkl -sf"
+      - " Example 4 (MRSF-CIS)   : mkl2inporb h2o.mkl -mrsfcis"
+      - " Example 5 (MRSF-TDDFT) : mkl2inporb h2o.mkl -mrsf"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#450-mkl2openqp" target="_blank">here</a> for detailed instructions.'
+  orca-psi4:
+    cmdline: mkl2psi h2o.mkl
+    cmdlineAdditional:
+      - " Example 1: mkl2psi a.mkl"
+      - " Example 2: mkl2psi a.mkl b.inp"
+      - " Example 3: mkl2psi a.mkl -dkh2"
+      - " Example 4: mkl2psi a.mkl -sfx2c"
+      - " Example 5: mkl2psi a.mkl b.inp -sfx2c"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#450-mkl2psi" target="_blank">here</a> for detailed instructions.'
+  orca-pyscf:
+    cmdline: mkl2py h2o.mkl
+    cmdlineAdditional:
+      - " Example 1: mkl2py a.mkl"
+      - " Example 2: mkl2py a.mkl b.py"
+      - " Example 3: mkl2py a.mkl -sfx2c"
+      - " Example 4: mkl2py a.mkl b.py -sfx2c"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#450-mkl2py" target="_blank">here</a> for detailed instructions.'
+  orca-qchem:
+    cmdline: mkl2qchem h2o.mkl
+    cmdlineAdditional:
+      - " Example 1: mkl2qchem a.mkl"
+      - " Example 2: mkl2qchem a.mkl b.in"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#450-mkl2qchem" target="_blank">here</a> for detailed instructions.'
+  molcas-gau:
+    cmdline: orb2fch h2o.RasOrb h2o.fch
+    cmdlineAdditional:
+      - " Example 1 (for RHF)   : orb2fch a.ScfOrb a.fch"
+      - " Example 2 (for UHF)   : orb2fch a.UhfOrb a.fch"
+      - " Example 3 (for CAS)   : orb2fch a.RasOrb a.fch"
+      - " Example 4 (for UNO)   : orb2fch a.UnaOrb a.fch -no"
+      - " Example 5 (for CAS NO): orb2fch a.RasOrb.1 a.fch -no"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4540-orb2fch" target="_blank">here</a> for detailed instructions.'
+  molpro-gau:
+    cmdline: xml2fch h2o.xml h2o.fch
+    cmdlineAdditional:
+      - " Example 1 (for R(O)HF, UHF): xml2fch a.xml a.fch"
+      - " Example 2 (for CAS NO)     : xml2fch a.xml a.fch -no"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4544-xml2fch" target="_blank">here</a> for detailed instructions.'
+

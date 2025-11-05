@@ -16,6 +16,10 @@
             <n-h1>MOKIT Utility Advisor</n-h1>
             <n-h2 prefix="bar">Utilities for Wavefunction Conversion</n-h2>
 
+            <!-- alert: still under develop -->
+            <n-alert title="Note: This feature is still under development." type="warning" closable>
+            </n-alert>
+
             <!-- Selection Area -->
             <n-card title="Program Selection">
               <n-grid :cols="2" :x-gap="24">
