@@ -67,30 +67,45 @@
               :title="`Conversion: ${programNames[selectedProgramA]} → ${programNames[selectedProgramB]}`">
               <n-space vertical size="large">
                 <!-- Command Line Example -->
-                <n-thing title="Command Line Example">
-                  <template #description>
-                    <n-code :code="currentGuidelines.cmdline || 'To be added.'" language="bash" block />
-                  </template>
+                <template v-for="i in getCommandLineCount" :key="`cmdline-${i}`">
+                  <div class="guideline-set" :class="`set-${i}`">
+
+                    <n-h3 v-if="hasMultipleOptions" class="option-title">
+                      Option {{ i }}
+                    </n-h3>
+                    <n-thing title="Command Line Example">
+                      <template #description>
+                        <n-code :code="currentGuidelines[`cmdline${i > 1 ? i : ''}`] || 'To be added.'" language="bash"
+                          block />
+                      </template>
+                    </n-thing>
+
+                    <n-thing v-if="currentGuidelines.cmdlineAdditional" title="Additional Command Line Examples">
+                      <template #description>
+                        <n-code :code="formatCommandLine(currentGuidelines[`cmdlineAdditional${i > 1 ? i : ''}`])"
+                          language="bash" block />
+                      </template>
+                    </n-thing>
+
+                    <n-thing title="Detailed Guide">
+                      <template #description>
+                        <div v-html="currentGuidelines[`detail${i > 1 ? i : ''}`] || '<p>To be added.</p>'"
+                          class="detailed-guide" />
+                      </template>
+                    </n-thing>
+
+                  </div>
+                </template>
+
+                <!-- No Guidelines -->
+                <n-thing v-if="isGuidelinesEmpty">
+                  No conversion tools are available for the selected program pair. Please consider submitting a feature
+                  request or
+                  contributing to the MOKIT project to help expand the library.
                 </n-thing>
 
-                <!-- Additional Command Line -->
-                <!-- <n-thing v-if="currentGuidelines.cmdlineAdditional" title="Additional Command Line">
-                  <template #description>
-                    <n-code :code="currentGuidelines.cmdlineAdditional" language="bash" block />
-                  </template>
-                </n-thing> -->
-                <n-thing v-if="currentGuidelines.cmdlineAdditional" title="Additional Command Line Examples">
-                  <template #description>
-                    <n-code :code="formatCommandLine(currentGuidelines.cmdlineAdditional)" language="bash" block />
-                  </template>
-                </n-thing>
 
-                <!-- Detailed Guide -->
-                <n-thing title="Detailed Guide">
-                  <template #description>
-                    <div v-html="currentGuidelines.detail || '<p>To be added.</p>'" class="detailed-guide" />
-                  </template>
-                </n-thing>
+
               </n-space>
             </n-card>
           </n-space>
@@ -143,10 +158,32 @@ const currentGuidelines = computed(() => {
   if (!selectedProgramA.value || !selectedProgramB.value || selectedProgramA.value === selectedProgramB.value) {
     return {}
   }
-  
+
   const key = `${selectedProgramA.value}-${selectedProgramB.value}`
   return guidelinesMap.value[key] || {}
 })
+
+const getCommandLineCount = computed(() => {
+  let count = 0;
+  for (let i = 1; i <= 5; i++) {
+    const key = i === 1 ? 'cmdline' : `cmdline${i}`;
+    if (currentGuidelines.value[key]) {
+      count = i;
+    }
+  }
+  return count;
+})
+
+
+
+const isGuidelinesEmpty = computed(() => {
+  return Object.keys(currentGuidelines.value).length === 0 || getCommandLineCount.value === 0
+})
+
+const hasMultipleOptions = computed(() => {
+  return getCommandLineCount.value > 1
+})
+
 
 
 const formatCommandLine = (cmd) => {
@@ -169,21 +206,21 @@ const loadLibraryData = async () => {
   try {
     loading.value = true
     error.value = ''
-    
+
     // Load YAML file from public directory
     const response = await fetch('/data/program-guidelines.yaml')
-    
+
     if (!response.ok) {
       throw new Error(`error! status: ${response.status}`)
     }
-    
+
     const yamlText = await response.text()
     const data = jsyaml.load(yamlText)  // Parse YAML
-    
+
     guidelinesMap.value = data.guidelinesMap
     programNames.value = data.programNames
     programs.value = data.programs
-    
+
   } catch (err) {
     console.error('Error loading library data:', err)
     error.value = 'Failed to load library data. Please refresh the page.'
@@ -224,5 +261,28 @@ onMounted(() => {
 
 :deep(.n-code) {
   margin: 8px 0;
+}
+
+.guideline-set {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+.guideline-set:not(:last-child) {
+  margin-bottom: 2rem;
+}
+
+/* Optional: Different background for different sets */
+.guideline-set.set-2 {
+  background-color: #f8f9fa;
+  border-color: #dae0e5;
+}
+
+.guideline-set.set-3 {
+  background-color: #f0f8ff;
+  border-color: #cce5ff;
 }
 </style>

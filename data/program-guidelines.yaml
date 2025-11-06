@@ -18,7 +18,7 @@ programs:
   - pyscf
   - qchem
   - qm4d
-  - tmole
+  - tm
 programNames:
   aimpac: AIMPAC
   amesp: Amesp
@@ -39,42 +39,62 @@ programNames:
   pyscf: PySCF
   qchem: Q-Chem
   qm4d: QM4D
-  tmole: Turbomole
+  tm: Turbomole
 guidelinesMap:
   amesp-gau:
     cmdline: amo2fch h2o.amo
     cmdlineAdditional:
-      - " Example 1 (for R(O)HF/UHF/CAS): amo2fch a.amo"
-      - " Example 2 (for R(O)HF/UHF/CAS): amo2fch a.amo b.fch"
-      - " Example 3 (for CAS NOs)       : amo2fch a.amo a.fch -no"
+      - " Example 1 (R(O)HF/UHF/CAS): amo2fch a.amo"
+      - " Example 2 (R(O)HF/UHF/CAS): amo2fch a.amo b.fch"
+      - " Example 3 (CAS NOs)       : amo2fch a.amo a.fch -no"
     detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#453-amo2fch" target="_blank">here</a> for detailed instructions.'
   gau-pyscf:
     cmdline: bas_fch2py h2o.fch
     cmdlineAdditional:
-      - " Example 1  (R(O)HF, UHF): bas_fch2py a.fch"
-      - " Example 2          (DFT): bas_fch2py a.fch -dft"
-      - " Example 3         (REST): bas_fch2py a.fch -dft -rest"
-      - " Example 4       (PBC-HF): bas_fch2py a.fch -pbc"
-      - " Example 5      (PBC-DFT): bas_fch2py a.fch -pbc -dft"
-      - " Example 6  (object only): bas_fch2py a.fch -obj"
+      - " Example 1 (R(O)HF, UHF) : bas_fch2py a.fch"
+      - " Example 2 (DFT)         : bas_fch2py a.fch -dft"
+      - " Example 3 (REST)        : bas_fch2py a.fch -dft -rest"
+      - " Example 4 (PBC-HF)      : bas_fch2py a.fch -pbc"
+      - " Example 5 (PBC-DFT)     : bas_fch2py a.fch -pbc -dft"
+      - " Example 6 (object only) : bas_fch2py a.fch -obj"
       - " Example 7 (PBC obj only): bas_fch2py a.fch -pbc -obj"
     detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#454-bas_fch2py" target="_blank">here</a> for detailed instructions.'
   bdf-gau:
     cmdline: bdf2fch h2o.scforb h2o.fch
     cmdlineAdditional:
-      - " Example 1 (for R(O)HF/UHF): bdf2fch a.scforb a.fch"
-      - " Example 2 (for R(O)HF/UHF): bdf2fch a.scforb a.fch a_new.fch"
-      - " Example 3 (for CAS)       : bdf2fch a.casorb a.fch"
-      - " Example 4 (for CAS)       : bdf2fch a.casorb a.fch a_new.fch"
-      - " Example 5 (for CAS NO)    : bdf2fch a.casorb a.fch -no"
-      - " Example 6 (for CAS NO)    : bdf2fch a.casorb a.fch a_new.fch -no"
-    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4512-bdf2fch" target="_blank">here</a> for detailed instructions.'
+      - " Example 1 (R(O)HF/UHF): bdf2fch a.scforb a.fch"
+      - " Example 2 (R(O)HF/UHF): bdf2fch a.scforb a.fch a_new.fch"
+      - " Example 3 (CAS)       : bdf2fch a.casorb a.fch"
+      - " Example 4 (CAS)       : bdf2fch a.casorb a.fch a_new.fch"
+      - " Example 5 (CAS NO)    : bdf2fch a.casorb a.fch -no"
+      - " Example 6 (CAS NO)    : bdf2fch a.casorb a.fch a_new.fch -no"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4512-bdf2fch" target="_blank">here</a> for detailed instructions. Note: this utility cannot generate .fch file from scratch. The user should firstly use fch2bdf to generate OpenMolcas files, and use these files to perform BDF calculations. Then he/she can use bdf2fch to transform MOs back to the .fch file.'
   dalton-gau:
     cmdline: dal2fch h2o.dal h2o.fch
     cmdlineAdditional:
       - " Example 1 (R(O)HF, CAS): dal2fch DALTON.MOPUN a.fch"
       - " Example 2 (CAS NO)     : dal2fch DALTON.MOPUN a.fch -no"
-    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4515-dal2fch" target="_blank">here</a> for detailed instructions.'
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4515-dal2fch" target="_blank">here</a> for detailed instructions. Note: this utility cannot generate .fch file from scratch. The user should firstly use fch2dal to generate Dalton files, and use these files to perform Dalton calculations. Then he/she can use dal2fch to transform MOs back to the .fch file.'
+    cmdline2: molden2fch h2o.molden
+    cmdlineAdditional2:
+      - " Example  1: molden2fch a.molden -bagel"
+      - " Example  2: molden2fch a.molden -cfour (only for CFOUR v2.1)"
+      - " Example  3: molden2fch a.molden -cp2k"
+      - " Example  4: molden2fch a.molden -dalton"
+      - " Example  5: molden2fch a.molden -et"
+      - " Example  6: molden2fch a.molden -molcas"
+      - " Example  7: molden2fch a.molden -molpro"
+      - " Example  8: molden2fch a.molden -mrcc"
+      - " Example  9: molden2fch a.molden -nwchem"
+      - " Example 10: molden2fch a.molden -orca"
+      - " Example 11: molden2fch a.molden -psi4"
+      - " Example 12: molden2fch a.molden -pyscf"
+      - " Example 13: molden2fch a.molden -tm"
+      - " If you are transferring NOs, you can append a '-no' argument, e.g."
+      - "     molden2fch a.molden -orca -no"
+      - " There is also a specially designed option for Qbics-MolStar:"
+      - "     molden2fch a.molden --QbicsMolstar"
+    detail2: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4539-molden2fch" target="_blank">here</a> for detailed instructions.'
   gms-gau:
     cmdline: dat2fch h2o.dat
     cmdlineAdditional:
@@ -97,8 +117,8 @@ guidelinesMap:
   gau-bdf:
     cmdline: fch2bdf h2o.fch
     cmdlineAdditional:
-      - " Example 1 (R(O)HF, UHF): fch2bdf a.fch     (-> a_bdf.inp a.scforb)"
-      - " Example 2 (CAS NO)     : fch2bdf a.fch -no (-> a_bdf.inp a.inporb)"
+      - " Example 1 (R(O)HF/UHF): fch2bdf a.fch     (-> a_bdf.inp a.scforb)"
+      - " Example 2 (CAS NO)    : fch2bdf a.fch -no (-> a_bdf.inp a.inporb)"
     detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4519-fch2bdf" target="_blank">here</a> for detailed instructions.'
   gau-cfour:
     cmdline: fch2cfour h2o.fch
@@ -132,18 +152,18 @@ guidelinesMap:
   gau-molcas:
     cmdline: fch2inporb h2o.fch
     cmdlineAdditional:
-      - " Example 1 (R(O)HF, UHF, CAS): fch2inporb a.fch"
-      - " Example 2 (for CAS NO)      : fch2inporb a.fch -no"
+      - " Example 1 (R(O)HF/UHF/CAS): fch2inporb a.fch"
+      - " Example 2 (CAS NO)        : fch2inporb a.fch -no"
     detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4524-fch2inporb" target="_blank">here</a> for detailed instructions.'
   gau-orca:
     cmdline: fch2mkl h2o.fch
     cmdlineAdditional:
       - " Example 1 (R(O)HF/UHF/CAS): fch2mkl h2o.fch"
-      - " Example 2 (SF-TDDFT      ): fch2mkl O2_T.fch -sf"
-      - " Example 3 (R(O)KS/UKS    ): fch2mkl h2o.fch -dft 'B3LYP D3BJ'"
+      - " Example 2 (SF-TDDFT)      : fch2mkl O2_T.fch -sf"
+      - " Example 3 (R(O)KS/UKS)    : fch2mkl h2o.fch -dft 'B3LYP D3BJ'"
       - "                             fch2mkl h2o.fch -dft 'HSE06 D3zero'"
       - "                             fch2mkl h2o.fch -dft 'wB97M-V'"
-      - " Example 4 (DLPNO-DH      ): fch2mkl h2o.fch -dft 'DLPNO-B2PLYP D3BJ'"
+      - " Example 4 (DLPNO-DH)      : fch2mkl h2o.fch -dft 'DLPNO-B2PLYP D3BJ'"
       - "                             fch2mkl h2o.fch -dft 'DLPNO-wB97X-2 D3'"
     detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4525-fch2mkl" target="_blank">here</a> for detailed instructions.'
   gau-mrcc:
@@ -168,8 +188,8 @@ guidelinesMap:
   gau-psi4:
     cmdline: fch2psi h2o.fch
     cmdlineAdditional:
-      - " Example (R(O)HF/UHF/CAS): fch2psi a.fch"
-      - " Example            (DFT): fch2psi a.fch -dft 'wB97M-D3BJ'"
+      - " Example 1 (R(O)HF/UHF/CAS): fch2psi a.fch"
+      - " Example 2 (DFT)           : fch2psi a.fch -dft 'wB97M-D3BJ'"
     detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4527-fch2psi" target="_blank">here</a> for detailed instructions.'
   gau-qchem:
     cmdline: fch2qchem h2o.fch
@@ -184,11 +204,11 @@ guidelinesMap:
   gau-qm4d:
     cmdline: fch2qm4d h2o.fch
     cmdlineAdditional:
-      - " Example 1 (for HF/DFT): fch2qm4d a.fch"
-      - " Example 2 (for HF/DFT): fch2qm4d a.fch -xml"
-      - " Example 3 (for HF/DFT): fch2qm4d a.fch -bin"
+      - " Example 1 (HF/DFT): fch2qm4d a.fch"
+      - " Example 2 (HF/DFT): fch2qm4d a.fch -xml"
+      - " Example 3 (HF/DFT): fch2qm4d a.fch -bin"
     detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4529-fch2qm4d" target="_blank">here</a> for detailed instructions.'
-  gau-tmole:
+  gau-tm:
     cmdline: fch2tm h2o.fch
     cmdlineAdditional:
       - " Example: fch2tm h2o.fch"
@@ -242,26 +262,45 @@ guidelinesMap:
   orca-gau:
     cmdline: mkl2fch h2o.mkl
     cmdlineAdditional:
-      - " Example 1     (R(O)HF, UHF, CAS): mkl2fch a.mkl"
-      - " Example 2     (R(O)HF, UHF, CAS): mkl2fch a.mkl b.fch"
-      - " Example 3          (UNO, CAS NO): mkl2fch a.mkl -no"
-      - " Example 4 (UHF, UMP2, UCCSD NSO): mkl2fch a.mkl -nso"
-      - " Example 5     (add DKH2 keyword): mkl2fch a.mkl -dkh2"
-      - " Example 6    (add sfX2C keyword): mkl2fch a.mkl -sfx2c"
-      - " Example 7          (combination): mkl2fch a.mkl -no -sfx2c"
+      - " Example 1 (R(O)HF/UHF/CAS)    : mkl2fch a.mkl"
+      - " Example 2 (R(O)HF/UHF/CAS)    : mkl2fch a.mkl b.fch"
+      - " Example 3 (UNO, CAS NO)       : mkl2fch a.mkl -no"
+      - " Example 4 (UHF/UMP2/UCCSD NSO): mkl2fch a.mkl -nso"
+      - " Example 5 (add DKH2 keyword)  : mkl2fch a.mkl -dkh2"
+      - " Example 6 (add sfX2C keyword) : mkl2fch a.mkl -sfx2c"
+      - " Example 7 (combination)       : mkl2fch a.mkl -no -sfx2c"
     detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4537-mkl2fch" target="_blank">here</a> for detailed instructions.'
-  # orca-gau:
-  #   cmdline: mkl2gjf h2o.mkl
-  #   cmdlineAdditional:
-  #     - " Example 1: mkl2gjf a.mkl"
-  #     - " Example 2: mkl2gjf a.mkl b.gjf"
-  #     - " Example 3: mkl2gjf a.mkl -dkh2"
-  #     - " Example 4: mkl2gjf a.mkl -dkh2 -gfnuc"
-  #     - " Example 5: mkl2gjf a.mkl -dkh4"
-  #     - " Example 6: mkl2gjf a.mkl -dkhso"
-  #     - " Example 7: mkl2gjf a.mkl -sfx2c"
-  #     - " Example 8: mkl2gjf a.mkl b.gjf -dkh2"
-  #   detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4538-mkl2gjf" target="_blank">here</a> for detailed instructions.'
+    cmdline2: mkl2gjf h2o.mkl
+    cmdlineAdditional2:
+      - " Example 1: mkl2gjf a.mkl"
+      - " Example 2: mkl2gjf a.mkl b.gjf"
+      - " Example 3: mkl2gjf a.mkl -dkh2"
+      - " Example 4: mkl2gjf a.mkl -dkh2 -gfnuc"
+      - " Example 5: mkl2gjf a.mkl -dkh4"
+      - " Example 6: mkl2gjf a.mkl -dkhso"
+      - " Example 7: mkl2gjf a.mkl -sfx2c"
+      - " Example 8: mkl2gjf a.mkl b.gjf -dkh2"
+    detail2: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4538-mkl2gjf" target="_blank">here</a> for detailed instructions.'
+    cmdline3: molden2fch h2o.molden
+    cmdlineAdditional3:
+      - " Example  1: molden2fch a.molden -bagel"
+      - " Example  2: molden2fch a.molden -cfour (only for CFOUR v2.1)"
+      - " Example  3: molden2fch a.molden -cp2k"
+      - " Example  4: molden2fch a.molden -dalton"
+      - " Example  5: molden2fch a.molden -et"
+      - " Example  6: molden2fch a.molden -molcas"
+      - " Example  7: molden2fch a.molden -molpro"
+      - " Example  8: molden2fch a.molden -mrcc"
+      - " Example  9: molden2fch a.molden -nwchem"
+      - " Example 10: molden2fch a.molden -orca"
+      - " Example 11: molden2fch a.molden -psi4"
+      - " Example 12: molden2fch a.molden -pyscf"
+      - " Example 13: molden2fch a.molden -tm"
+      - " If you are transferring NOs, you can append a '-no' argument, e.g."
+      - "     molden2fch a.molden -orca -no"
+      - " There is also a specially designed option for Qbics-MolStar:"
+      - "     molden2fch a.molden --QbicsMolstar"
+    detail3: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4539-molden2fch" target="_blank">here</a> for detailed instructions.'
   orca-gms:
     cmdline: mkl2inp h2o.mkl
     cmdlineAdditional:
@@ -319,16 +358,56 @@ guidelinesMap:
   molcas-gau:
     cmdline: orb2fch h2o.RasOrb h2o.fch
     cmdlineAdditional:
-      - " Example 1 (for RHF)   : orb2fch a.ScfOrb a.fch"
-      - " Example 2 (for UHF)   : orb2fch a.UhfOrb a.fch"
-      - " Example 3 (for CAS)   : orb2fch a.RasOrb a.fch"
-      - " Example 4 (for UNO)   : orb2fch a.UnaOrb a.fch -no"
-      - " Example 5 (for CAS NO): orb2fch a.RasOrb.1 a.fch -no"
-    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4540-orb2fch" target="_blank">here</a> for detailed instructions.'
+      - " Example 1 (RHF)   : orb2fch a.ScfOrb a.fch"
+      - " Example 2 (UHF)   : orb2fch a.UhfOrb a.fch"
+      - " Example 3 (CAS)   : orb2fch a.RasOrb a.fch"
+      - " Example 4 (UNO)   : orb2fch a.UnaOrb a.fch -no"
+      - " Example 5 (CAS NO): orb2fch a.RasOrb.1 a.fch -no"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4540-orb2fch" target="_blank">here</a> for detailed instructions. Note: this utility cannot generate .fch file from scratch. The user should firstly use fch2inporb to generate OpenMolcas files, and use these files to perform OpenMolcas calculations. Then he/she can use orb2fch to transform MOs back to the .fch file.'
+    cmdline2: molden2fch h2o.molden
+    cmdlineAdditional2:
+      - " Example  1: molden2fch a.molden -bagel"
+      - " Example  2: molden2fch a.molden -cfour (only for CFOUR v2.1)"
+      - " Example  3: molden2fch a.molden -cp2k"
+      - " Example  4: molden2fch a.molden -dalton"
+      - " Example  5: molden2fch a.molden -et"
+      - " Example  6: molden2fch a.molden -molcas"
+      - " Example  7: molden2fch a.molden -molpro"
+      - " Example  8: molden2fch a.molden -mrcc"
+      - " Example  9: molden2fch a.molden -nwchem"
+      - " Example 10: molden2fch a.molden -orca"
+      - " Example 11: molden2fch a.molden -psi4"
+      - " Example 12: molden2fch a.molden -pyscf"
+      - " Example 13: molden2fch a.molden -tm"
+      - " If you are transferring NOs, you can append a '-no' argument, e.g."
+      - "     molden2fch a.molden -orca -no"
+      - " There is also a specially designed option for Qbics-MolStar:"
+      - "     molden2fch a.molden --QbicsMolstar"
+    detail2: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4539-molden2fch" target="_blank">here</a> for detailed instructions.'
   molpro-gau:
     cmdline: xml2fch h2o.xml h2o.fch
     cmdlineAdditional:
-      - " Example 1 (for R(O)HF, UHF): xml2fch a.xml a.fch"
-      - " Example 2 (for CAS NO)     : xml2fch a.xml a.fch -no"
-    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4544-xml2fch" target="_blank">here</a> for detailed instructions.'
+      - " Example 1 (R(O)HF/UHF): xml2fch a.xml a.fch"
+      - " Example 2 (CAS NO)    : xml2fch a.xml a.fch -no"
+    detail: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4544-xml2fch" target="_blank">here</a> for detailed instructions. Note: this utility cannot generate .fch file from scratch. The user should firstly use fch2com to generate Molpro files, and use these files to perform Molpro calculations. Then he/she can use xml2fch to transform MOs back to the .fch file.'
+    cmdline2: molden2fch h2o.molden
+    cmdlineAdditional2:
+      - " Example  1: molden2fch a.molden -bagel"
+      - " Example  2: molden2fch a.molden -cfour (only for CFOUR v2.1)"
+      - " Example  3: molden2fch a.molden -cp2k"
+      - " Example  4: molden2fch a.molden -dalton"
+      - " Example  5: molden2fch a.molden -et"
+      - " Example  6: molden2fch a.molden -molcas"
+      - " Example  7: molden2fch a.molden -molpro"
+      - " Example  8: molden2fch a.molden -mrcc"
+      - " Example  9: molden2fch a.molden -nwchem"
+      - " Example 10: molden2fch a.molden -orca"
+      - " Example 11: molden2fch a.molden -psi4"
+      - " Example 12: molden2fch a.molden -pyscf"
+      - " Example 13: molden2fch a.molden -tm"
+      - " If you are transferring NOs, you can append a '-no' argument, e.g."
+      - "     molden2fch a.molden -orca -no"
+      - " There is also a specially designed option for Qbics-MolStar:"
+      - "     molden2fch a.molden --QbicsMolstar"
+    detail2: 'See <a href="https://jeanwsr.gitlab.io/mokit-doc-mdbook/chap4-5.html#4539-molden2fch" target="_blank">here</a> for detailed instructions.'
 
